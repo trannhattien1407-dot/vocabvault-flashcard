@@ -394,8 +394,17 @@
          CHẾ ĐỘ 1: LẬT THẺ THÔNG MINH (3D FLASHCARD)
          ======================================================= -->
     <section id="view-flashcards" class="tab-view animate-pop-in">
-      <!-- Bộ lọc gọn gàng -->
-      <div class="bg-white dark:bg-[#1E1C1A] rounded-2xl p-3.5 sm:p-4 border border-paper-200/90 dark:border-[#2D2A26] shadow-soft mb-5 space-y-3">
+      <!-- Bộ lọc Mục lớn & Chi tiết -->
+      <div class="bg-white/95 dark:bg-[#1E1C1A]/95 backdrop-blur-sm rounded-2xl p-3.5 sm:p-4 border border-paper-200/90 dark:border-[#2D2A26] shadow-soft mb-5 space-y-3">
+        <!-- 4 Mục lớn: Thầy Long, Giải đề, Cấu trúc ngữ pháp, IELTS -->
+        <div id="fcSectionBar" class="flex items-center gap-1.5 overflow-x-auto pb-2.5 border-b border-paper-100 dark:border-[#292622]">
+          <button type="button" data-fc-section="all" class="fc-section-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-sage-600 text-white shadow-sm transition">Tất cả mục</button>
+          <button type="button" data-fc-section="Thầy Long" class="fc-section-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-paper-100 dark:bg-[#282521] text-ink-700 dark:text-[#E5DFD6] hover:bg-paper-200 transition">👨‍🏫 Thầy Long</button>
+          <button type="button" data-fc-section="Giải đề" class="fc-section-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-paper-100 dark:bg-[#282521] text-ink-700 dark:text-[#E5DFD6] hover:bg-paper-200 transition">📝 Giải đề</button>
+          <button type="button" data-fc-section="Cấu trúc ngữ pháp" class="fc-section-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-paper-100 dark:bg-[#282521] text-ink-700 dark:text-[#E5DFD6] hover:bg-paper-200 transition">📐 Cấu trúc ngữ pháp</button>
+          <button type="button" data-fc-section="IELTS" class="fc-section-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-paper-100 dark:bg-[#282521] text-ink-700 dark:text-[#E5DFD6] hover:bg-paper-200 transition">🎓 IELTS</button>
+        </div>
+
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-1.5">
             <button data-fc-filter="all" class="fc-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ink-900 dark:bg-[#F2EDE6] text-white dark:text-ink-900 transition">
@@ -973,6 +982,15 @@
       <!-- Bảng danh sách kho từ -->
       <div class="bg-white dark:bg-[#1E1C1A] rounded-3xl border border-paper-200/90 dark:border-[#2D2A26] shadow-soft overflow-hidden">
         <div class="p-4 sm:p-5 border-b border-paper-100 dark:border-[#292622] space-y-3">
+          <!-- 4 Mục lớn trong Kho từ -->
+          <div id="vaultSectionBar" class="flex items-center gap-1.5 overflow-x-auto pb-2.5 border-b border-paper-100 dark:border-[#292622]">
+            <button type="button" data-vault-section="all" class="vault-section-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-sage-600 text-white shadow-sm transition">Tất cả mục</button>
+            <button type="button" data-vault-section="Thầy Long" class="vault-section-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-paper-100 dark:bg-[#282521] text-ink-700 dark:text-[#E5DFD6] hover:bg-paper-200 transition">👨‍🏫 Thầy Long</button>
+            <button type="button" data-vault-section="Giải đề" class="vault-section-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-paper-100 dark:bg-[#282521] text-ink-700 dark:text-[#E5DFD6] hover:bg-paper-200 transition">📝 Giải đề</button>
+            <button type="button" data-vault-section="Cấu trúc ngữ pháp" class="vault-section-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-paper-100 dark:bg-[#282521] text-ink-700 dark:text-[#E5DFD6] hover:bg-paper-200 transition">📐 Cấu trúc ngữ pháp</button>
+            <button type="button" data-vault-section="IELTS" class="vault-section-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-paper-100 dark:bg-[#282521] text-ink-700 dark:text-[#E5DFD6] hover:bg-paper-200 transition">🎓 IELTS</button>
+          </div>
+
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div class="relative flex-1 max-w-md">
               <svg class="w-4 h-4 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -1256,6 +1274,10 @@
     const TOPIC_10 = 'Chuyên đề 24 - Idioms: Công việc & Khó khăn';
     const TOPIC_11 = 'Chuyên đề 24 - Idioms: Giao tiếp & Cảm xúc';
     const TOPIC_12 = 'Chuyên đề 24 - Idioms: Đời sống & Từ vựng học thuật';
+    const TOPIC_13 = 'Giải đề - Lỗi sai thường gặp (Ex 1.1 - 1.4)';
+    const TOPIC_14 = 'Giải đề - Lỗi sai thường gặp (Ex 1.5 - 1.7)';
+    const TOPIC_15 = 'Cấu trúc ngữ pháp cần nhớ';
+    const TOPIC_16 = 'IELTS - Từ vựng & Collocations Band 7.5+';
 
     const ALL_DEFAULT_TOPICS = [
       TOPIC_1, TOPIC_2, TOPIC_3, TOPIC_4, TOPIC_5, TOPIC_6,
@@ -1880,7 +1902,86 @@
       ['reprimand', '(n)', '/ˈrep.rɪ.mɑːnd/', 'lời khiển trách chính thức, cảnh cáo', 'He got off with a formal reprimand instead of suspension.', TOPIC_12],
       ['outrage', '(n)', '/ˈaʊt.reɪdʒ/', 'sự phẫn nộ dữ dội của dư luận', 'There was widespread public outrage when the safety cover-up was exposed.', TOPIC_12],
       ['catch someone off guard', '(idiom)', '/kætʃ ˈsʌm.wʌn ɒf ɡɑːd/', 'làm ai bất ngờ, mất cảnh giác', 'The unexpected announcement caught the entire audience off guard.', TOPIC_12],
-      ['decency', '(n)', '/ˈdiː.sən.si/', 'sự đứng đắn, phẩm giá và phép lịch sự', 'Basic human decency should never be overlooked in fierce competition.', TOPIC_12]
+      ['decency', '(n)', '/ˈdiː.sən.si/', 'sự đứng đắn, phẩm giá và phép lịch sự', 'Basic human decency should never be overlooked in fierce competition.', TOPIC_12],
+
+      // --- TOPIC 13: GIẢI ĐỀ - LỖI SAI THƯỜNG GẶP (EX 1.1 - 1.4) ---
+      ['flee vs fly (fled vs flew)', '(v)', '/fliː / flaɪ/', 'flee-fled-fled: chạy trốn khỏi (nơi nào); fly-flew-flown: bay', 'Some people fled the big cities in search of the rural idyll (không dùng flew).', TOPIC_13],
+      ['with a view to + V-ing', '(prep.phr)', '/wɪð ə vjuː tuː/', 'với mục đích/ý định làm gì (to là giới từ → + V-ing)', 'Many people moved to big cities with a view to turning over a new leaf.', TOPIC_13],
+      ['in case + S + V (hiện tại đơn)', '(struct)', '/ɪn keɪs/', 'phòng khi, đề phòng (KHÔNG dùng may/will sau in case)', 'Take extra gifts with you in case you meet other members of the family.', TOPIC_13],
+      ['swim - swam - swum', '(v)', '/swɪm - swæm - swʌm/', 'bơi (V2 quá khứ là swam; V3 phân từ là swum)', 'The boy swam across the narrow canal in ten minutes (không dùng swum ở V2).', TOPIC_13],
+      ['make oneself understood', '(collocation)', '/meɪk wʌnˈself ˌʌndəˈstʊd/', 'làm cho người khác hiểu mình (dùng V3 understood)', 'It is still difficult for me to make myself understood in German.', TOPIC_13],
+      ['in company with', '(prep.phr)', '/ɪn ˈkʌm.pə.ni wɪð/', 'cùng với (= together with; hay bẫy thành in companion with)', 'Germany, in company with France, has lifted the ban on exports.', TOPIC_13],
+      ['such ... that vs so ... that', '(struct)', '/sʌtʃ ... ðæt/', 'quá ... đến nỗi mà (Such + be + N + that; hay bẫy dùng which)', 'Such was the response to our appeal that we had to take on more staff.', TOPIC_13],
+      ['insist that + S + (should) V0', '(struct)', '/ɪnˈsɪst ðæt/', 'khăng khăng yêu cầu ai làm gì (thức giả định dùng V nguyên mẫu)', 'Jane’s friends insist that she stay at their house next weekend.', TOPIC_13],
+      ['during + N vs while + Clause', '(prep/conj)', '/ˈdjʊə.rɪŋ / waɪl/', 'During + danh từ (trong suốt); While + S + V (trong khi)', 'During the campaign, young volunteers helped build bridges and houses.', TOPIC_13],
+      ['imaginative vs imaginary', '(adj)', '/ɪˈmædʒ.ɪ.nə.tɪv/', 'imaginative: giàu trí tưởng tượng; imaginary: ảo, không có thật', 'An imaginary sphere is a theoretical concept, not a physical object.', TOPIC_13],
+      ['may be vs maybe', '(v / adv)', '/meɪ biː / ˈmeɪ.bi/', 'may be (động từ: có thể là); maybe (trạng từ: có lẽ, đứng đầu câu)', 'Natural gas may be used to heat homes and cook food.', TOPIC_13],
+      ['entry vs entrance', '(n)', '/ˈen.tri / ˈen.trəns/', 'entry: mục từ/lối vào; entrance: cổng vào (bẫy: updated entries)', 'There are a number of updated entries in the latest edition of the encyclopedia.', TOPIC_13],
+      ['formerly vs formally', '(adv)', '/ˈfɔː.mə.li/', 'formerly: trước đây (= previously); formally: một cách trang trọng', 'Though formerly close friends, they have now been estranged from each other.', TOPIC_13],
+      ['alternative vs alternation', '(n)', '/ɔːlˈtɜː.nə.tɪv/', 'alternative: sự lựa chọn thay thế; alternation: sự xen kẽ/thay phiên', 'She portrayed a volatile character with dramatic alternations of mood.', TOPIC_13],
+      ['exhaustive vs exhausting', '(adj)', '/ɪɡˈzɔː.stɪv/', 'exhaustive: toàn diện, thấu đáo; exhausting: gây kiệt sức', 'They carried out exhaustive research into the effects of smartphones.', TOPIC_13],
+      ['complimentary vs complementary', '(adj)', '/ˌkɒm.plɪˈmen.tər.i/', 'complimentary: khen ngợi / miễn phí; complementary: bổ sung cho nhau', 'The keynote speaker started with some complimentary remarks about the organizers.', TOPIC_13],
+      ['instructions vs constructions', '(n)', '/ɪnˈstrʌk.ʃənz/', 'step-by-step instructions: hướng dẫn từng bước (hay bẫy constructions)', 'You may prefer books which give step-by-step instructions on home repair.', TOPIC_13],
+      ['take it for granted', '(idiom)', '/teɪk ɪt fɔː ˈɡrɑːn.tɪd/', 'coi điều gì là hiển nhiên (bẫy: take it for grant)', 'She simply took it for granted that the check was good.', TOPIC_13],
+      ['principle vs principal', '(n / adj)', '/ˈprɪn.sə.pəl/', 'principle (n): nguyên lý, nguyên tắc; principal: chính / hiệu trưởng', 'The UN promotes relations based on respect for the principle of equal rights.', TOPIC_13],
+      ['beyond comprehension', '(prep.phr)', '/bɪˈjɒnd ˌkɒm.prɪˈhen.ʃən/', 'vượt quá sự hiểu biết (bẫy: beyond apprehension = sự lo sợ)', 'How she manages to fit so much into a day is beyond my comprehension.', TOPIC_13],
+      ['forgettable vs forgetful', '(adj)', '/fəˈɡet.fəl/', 'forgetful: hay quên, đãng trí; forgettable: dễ bị quên lãng', 'Our grandfather has become very forgetful in recent years due to old age.', TOPIC_13],
+      ['appreciative vs appreciable', '(adj)', '/əˈpriː.ʃə.tɪv/', 'appreciative of: biết ơn, trân trọng; appreciable: đáng kể', 'The villagers are highly appreciative of the volunteers’ efforts.', TOPIC_13],
+      ['historic vs historical', '(adj)', '/hɪˈstɒr.ɪk/', 'historic: mang tính bước ngoặt lịch sử; historical: thuộc về lịch sử', 'The village has 60 historic buildings transported from various locations.', TOPIC_13],
+      ['five-thousand-dollar (tính từ ghép)', '(adj.phr)', '/faɪv ˈθaʊ.zənd ˈdɒl.ər/', 'Danh từ trong tính từ ghép có gạch nối KHÔNG thêm -s', 'A five-thousand-dollar reward was offered for the capture of the criminals.', TOPIC_13],
+      ['twice as ... as', '(struct)', '/twaɪs æz ... æz/', 'gấp đôi (dùng twice as + adj + as, KHÔNG dùng twice bigger than)', 'The Boeing 747 is twice as big as the Boeing 707.', TOPIC_13],
+      ['practice + V-ing', '(struct)', '/ˈpræk.tɪs/', 'thực hành/luyện tập làm gì (sau practice phải là V-ing, không dùng to V)', 'My student practices speaking English with her friends every day.', TOPIC_13],
+
+      // --- TOPIC 14: GIẢI ĐỀ - LỖI SAI THƯỜNG GẶP (EX 1.5 - 1.7) ---
+      ['another vs other', '(det)', '/əˈnʌð.ər / ˈʌð.ər/', 'another + N số ít (cái khác); the other (cái còn lại trong 2 cái)', 'The newspaper is one means of communication. Television is another.', TOPIC_14],
+      ['neither + aux + S', '(struct)', '/ˈnaɪ.ðər/', 'cũng không (đảo ngữ phủ định, KHÔNG dùng trợ động từ phủ định nữa)', 'Tom never comes to class on time, and neither does Peter.', TOPIC_14],
+      ['be contented with', '(adj.phr)', '/kənˈten.tɪd wɪð/', 'hài lòng với (= satisfied with; hay bẫy giới từ about)', 'We feel we are contented with what we have achieved so far.', TOPIC_14],
+      ['do household chores', '(collocation)', '/duː ˈhaʊs.həʊld tʃɔːz/', 'làm việc nhà (dùng DO, không dùng MAKE)', 'By doing household chores, he can help his mother after school.', TOPIC_14],
+      ['provide sb with sth', '(struct)', '/prəˈvaɪd/', 'cung cấp cho ai cái gì (provide sth for sb / provide sb with sth)', 'This book provides students with useful tips for the coming exam.', TOPIC_14],
+      ['graduate from', '(v.phr)', '/ˈɡrædʒ.u.eɪt frɒm/', 'tốt nghiệp từ trường nào (dùng FROM, không dùng IN)', 'When she graduated from the university, she got her degree.', TOPIC_14],
+      ['a means of', '(n.phr)', '/ə miːnz ɒv/', 'một phương tiện của (means luôn có -s kể cả số ít)', 'Music has been used as a means of communication since ancient times.', TOPIC_14],
+      ['enable sb to V', '(struct)', '/ɪˈneɪ.bəl/', 'cho phép/giúp ai có khả năng làm gì (+ to V, không dùng V-ing)', 'An X-ray microscope enables a person to see through solid materials.', TOPIC_14],
+      ['Hardly had + S + V3 + when', '(struct)', '/ˈhɑːd.li/', 'vừa mới ... thì (bắt buộc đảo had lên trước S)', 'Hardly had he entered the office when he realized he had forgotten his key.', TOPIC_14],
+      ['in detail', '(prep.phr)', '/ɪn ˈdiː.teɪl/', 'một cách chi tiết (detail KHÔNG thêm -s)', 'Simple methods to ensure vibrant health are all explained in detail.', TOPIC_14],
+      ['one another vs each other', '(pron)', '/wʌn əˈnʌð.ər/', 'lẫn nhau (bẫy viết sai thành one other)', 'There are many ways that family members show their love for one another.', TOPIC_14],
+      ['be used to + V-ing', '(struct)', '/biː juːst tuː/', 'quen với việc gì (khác used to + V0: đã từng làm trong quá khứ)', 'Students revising for exams are used to staying up late.', TOPIC_14],
+      ['terrified of', '(adj.phr)', '/ˈter.ɪ.faɪd ɒv/', 'khiếp sợ cái gì (dùng giới từ OF, không dùng WITH)', 'I am terrified of breaking down on a motorway at night.', TOPIC_14],
+      ['two-fifths (phân số)', '(n)', '/tuː fɪfθs/', 'hai phần năm (tử số > 1 thì mẫu số phải thêm -s)', 'About two-fifths of my students wish to get a scholarship abroad.', TOPIC_14],
+      ['advise + V-ing / sb + to V', '(struct)', '/ədˈvaɪz/', 'khuyên làm gì (không có tân ngữ → V-ing; có tân ngữ → to V)', 'The highway patrol advises taking the old route through the city.', TOPIC_14],
+      ['pay sb a compliment on', '(collocation)', '/peɪ ə ˈkɒm.plɪ.mənt ɒn/', 'khen ngợi ai về điều gì (dùng giới từ ON, không dùng IN)', 'All the judges paid the dancer compliments on her excellent performance.', TOPIC_14],
+      ['in favour of + V-ing', '(prep.phr)', '/ɪn ˈfeɪ.vər ɒv/', 'ủng hộ việc làm gì (sau giới từ of phải là V-ing)', 'Our actions have not been in favour of protecting this planet.', TOPIC_14],
+      ['garbage / information / news', '(n)', '/ˈɡɑː.bɪdʒ/', 'Danh từ không đếm được (KHÔNG thêm -s và KHÔNG dùng a/an)', 'Wherever people go, we leave behind garbage that creates an imbalance.', TOPIC_14],
+      ['allow sb to V', '(struct)', '/əˈlaʊ/', 'cho phép ai làm gì (allow + O + to V; make/let + O + V0)', 'Mutual understanding allows all parties involved to learn about one another.', TOPIC_14],
+
+      // --- TOPIC 15: CẤU TRÚC NGỮ PHÁP CẦN NHỚ ---
+      ['Not until ... did + S + V0', '(struct)', '/nɒt ənˈtɪl/', 'Mãi cho đến khi ... thì mới (đảo ngữ ở mệnh đề chính phía sau)', 'Not until the plane had taken off did Paul realize he was on the wrong flight.', TOPIC_15],
+      ['No sooner ... than / Hardly ... when', '(struct)', '/nəʊ ˈsuː.nər/', 'Vừa mới ... thì (No sooner + had + S + V3 + than + S + V2)', 'No sooner had we arrived at the station than the train pulled in.', TOPIC_15],
+      ['It is + adj + that + S + (should) V0', '(struct)', '/ɪt ɪz ɪmˈpɔː.tənt/', 'Thức giả định với important/necessary/essential/vital (+ V0)', 'It is important that the heater be turned off every morning before leaving.', TOPIC_15],
+      ['Had it not been for + N', '(struct)', '/hæd ɪt nɒt biːn fɔː/', 'Nếu không có ... (= Without / But for ở câu điều kiện loại 3)', 'Had it not been for your timely advice, I would have missed the deadline.', TOPIC_15],
+      ['The + so sánh hơn, the + so sánh hơn', '(struct)', '/ðə ... ðə .../', 'Càng ... thì càng (tính từ dài phải có more: the more complex)', 'The older the children get, the more complex games they play.', TOPIC_15],
+      ['Not only + aux + S + V but also', '(struct)', '/nɒt ˈəʊn.li/', 'Không những ... mà còn (chỉ đảo ngữ vế Not only, vế but also giữ nguyên)', 'Not only did she pass the exam, but she also got a full scholarship.', TOPIC_15],
+      ['would rather + S + V2/ed', '(struct)', '/wʊd ˈrɑː.ðər/', 'muốn ai đó làm gì ở hiện tại/tương lai (lùi 1 thì về V2/ed)', 'I would rather you kept this arrangement confidential for now.', TOPIC_15],
+      ['A number of vs The number of', '(struct)', '/ə ˈnʌm.bər ɒv/', 'A number of + N số nhiều + V số nhiều; The number of + N số nhiều + V số ít', 'The number of homeless people has increased dramatically since 2000.', TOPIC_15],
+      ['S1, along with / accompanied by S2 + V(S1)', '(struct)', '/əˈlɒŋ wɪð/', 'Động từ chia theo chủ ngữ thứ nhất (S1), bỏ qua cụm chen giữa', 'Tuan, along with his friends, is going on a picnic this weekend.', TOPIC_15],
+      ['It is high time + S + V2/ed', '(struct)', '/ɪt ɪz haɪ taɪm/', 'Đã đến lúc ai đó phải làm gì (lùi thì về quá khứ đơn)', 'It is high time we took concrete steps to curb plastic pollution.', TOPIC_15],
+
+      // --- TOPIC 16: IELTS - TỪ VỰNG & COLLOCATIONS BAND 7.5+ ---
+      ['mitigate', '(v)', '/ˈmɪt.ɪ.ɡeɪt/', 'làm giảm nhẹ, làm dịu bớt tác hại (= alleviate)', 'Governments must implement policies to mitigate the impact of climate change.', TOPIC_16],
+      ['exacerbate', '(v)', '/ɪɡˈzæs.ə.beɪt/', 'làm trầm trọng thêm vấn đề (= worsen, aggravate)', 'Rapid urbanization can exacerbate traffic congestion and housing shortages.', TOPIC_16],
+      ['ubiquitous', '(adj)', '/juːˈbɪk.wɪ.təs/', 'có mặt ở khắp mọi nơi, phổ biến rộng rãi (= omnipresent)', 'Smartphones have become ubiquitous in both classrooms and workplaces.', TOPIC_16],
+      ['pragmatic', '(adj)', '/præɡˈmæt.ɪk/', 'thực tế, thực dụng, giải quyết dựa trên hiệu quả thực tiễn', 'We need a pragmatic approach to balancing economic growth and ecology.', TOPIC_16],
+      ['disparity', '(n)', '/dɪˈspær.ə.ti/', 'sự chênh lệch, bất bình đẳng rõ rệt (= inequality, gap)', 'There remains a widening income disparity between urban and rural areas.', TOPIC_16],
+      ['conducive to', '(adj.phr)', '/kənˈdjuː.sɪv tuː/', 'có lợi cho, tạo điều kiện thuận lợi cho (+ N/V-ing)', 'A quiet, well-lit study environment is conducive to deeper concentration.', TOPIC_16],
+      ['detrimental to', '(adj.phr)', '/ˌdet.rɪˈmen.təl tuː/', 'gây hại cho, bất lợi cho (= harmful to)', 'Excessive screen time before bed can be detrimental to sleep quality.', TOPIC_16],
+      ['proliferate', '(v)', '/prəˈlɪf.ər.eɪt/', 'tăng sinh nhanh chóng, bùng nổ về số lượng', 'Online learning platforms have proliferated over the past decade.', TOPIC_16],
+      ['substantiate', '(v)', '/səbˈstæn.ʃi.eɪt/', 'chứng minh, củng cố bằng dẫn chứng cụ thể', 'Researchers must substantiate their claims with empirical evidence.', TOPIC_16],
+      ['viable', '(adj)', '/ˈvaɪ.ə.bəl/', 'khả thi, có thể thực hiện và tồn tại lâu dài (= feasible)', 'Solar power has become an economically viable alternative to fossil fuels.', TOPIC_16],
+      ['vulnerable to', '(adj.phr)', '/ˈvʌl.nər.ə.bəl tuː/', 'dễ bị tổn thương, dễ bị tác động bởi (= susceptible to)', 'Coastal communities are increasingly vulnerable to rising sea levels.', TOPIC_16],
+      ['fluctuate', '(v)', '/ˈflʌk.tʃu.eɪt/', 'dao động lên xuống thất thường (IELTS Writing Task 1)', 'Global oil prices continued to fluctuate sharply throughout the quarter.', TOPIC_16],
+      ['obsolete', '(adj)', '/ˌɒb.səˈliːt/', 'lỗi thời, không còn được sử dụng nữa (= outdated)', 'Rapid technological advances quickly render older hardware obsolete.', TOPIC_16],
+      ['paradigm shift', '(n.phr)', '/ˈpær.ə.daɪm ʃɪft/', 'sự thay đổi mô hình/tư duy mang tính bước ngoặt', 'Remote work triggered a permanent paradigm shift in corporate culture.', TOPIC_16],
+      ['scrutinize', '(v)', '/ˈskruː.tɪ.naɪz/', 'xem xét kỹ lưỡng, soi xét từng chi tiết (= examine closely)', 'Auditors will scrutinize every transaction before approving the report.', TOPIC_16],
+      ['bolster', '(v)', '/ˈbəʊl.stər/', 'củng cố, tăng cường, tiếp sức (= strengthen, reinforce)', 'Vocational training programs can bolster youth employment rates.', TOPIC_16]
     ];
 
     /* =========================================================
@@ -1926,6 +2027,7 @@
     let cardsList = [];
 
     // State Tab 1: Flashcards
+    let fcSectionFilter = 'all';
     let fcFilter = 'all';
     let fcTopicFilter = 'all';
     let fcSearchQuery = '';
@@ -1956,10 +2058,45 @@
     let quizAnswered = false;
 
     // State Tab 4: Vault
+    let vaultSectionFilter = 'all';
     let vaultSearchQuery = '';
     let vaultStatusFilter = 'all';
     let vaultTopicFilter = 'all';
     let pendingDeleteCardId = null;
+
+    function getCardSection(card) {
+      const t = String(card?.topic || '');
+      const tl = t.toLowerCase();
+      if (t === TOPIC_16 || tl.includes('ielts')) return 'IELTS';
+      if (t === TOPIC_3 || t === TOPIC_4 || t === TOPIC_15 || tl.includes('cấu trúc') || tl.includes('ngữ pháp') || tl.includes('phrasal')) return 'Cấu trúc ngữ pháp';
+      if (t === TOPIC_5 || t === TOPIC_13 || t === TOPIC_14 || tl.includes('giải đề') || tl.includes('lỗi sai') || tl.includes('review test')) return 'Giải đề';
+      return 'Thầy Long';
+    }
+
+    function renderSectionBars() {
+      const sections = ['all', 'Thầy Long', 'Giải đề', 'Cấu trúc ngữ pháp', 'IELTS'];
+      const icons = { 'all': '', 'Thầy Long': '👨‍🏫 ', 'Giải đề': '📝 ', 'Cấu trúc ngữ pháp': '📐 ', 'IELTS': '🎓 ' };
+      const labels = { 'all': 'Tất cả mục', 'Thầy Long': 'Thầy Long', 'Giải đề': 'Giải đề', 'Cấu trúc ngữ pháp': 'Cấu trúc ngữ pháp', 'IELTS': 'IELTS' };
+
+      const updateBar = (barId, activeSec, clsName, attrName) => {
+        const bar = document.getElementById(barId);
+        if (!bar) return;
+        bar.querySelectorAll('.' + clsName).forEach((btn) => {
+          const sec = btn.getAttribute(attrName);
+          const count = sec === 'all' ? cardsList.length : cardsList.filter((c) => getCardSection(c) === sec).length;
+          btn.textContent = `${icons[sec] || ''}${labels[sec] || sec} (${count})`;
+          const active = activeSec === sec;
+          btn.className = `${clsName} shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition ${
+            active
+              ? 'font-semibold bg-sage-600 text-white shadow-sm'
+              : 'font-medium bg-paper-100 dark:bg-[#282521] text-ink-700 dark:text-[#E5DFD6] hover:bg-paper-200 dark:hover:bg-[#322E2A]'
+          }`;
+        });
+      };
+
+      updateBar('fcSectionBar', fcSectionFilter, 'fc-section-btn', 'data-fc-section');
+      updateBar('vaultSectionBar', vaultSectionFilter, 'vault-section-btn', 'data-vault-section');
+    }
 
     function normKey(term) {
       return String(term || '').trim().toLowerCase();
@@ -3328,6 +3465,7 @@
     }
 
     function refreshAllViews(resetOrder) {
+      renderSectionBars();
       updateTopicDropdowns();
       updateDashboardCounts();
       if (resetOrder || fcOrderIds.length === 0) {
@@ -3511,12 +3649,15 @@
     function renderTopicPills() {
       const topics = getUniqueTopics();
 
-      const buildPills = (containerId, activeTopic, attrName, onSelect) => {
+      const buildPills = (containerId, activeSection, activeTopic, attrName, onSelect) => {
         const el = document.getElementById(containerId);
         if (!el) return;
-        const items = [{ value: 'all', label: `Tất cả (${cardsList.length})` }].concat(
+        const sectionCards = activeSection === 'all'
+          ? cardsList
+          : cardsList.filter((c) => getCardSection(c) === activeSection);
+        const items = [{ value: 'all', label: `Tất cả (${sectionCards.length})` }].concat(
           topics
-            .map((t) => ({ value: t, count: cardsList.filter((c) => c.topic === t).length }))
+            .map((t) => ({ value: t, count: sectionCards.filter((c) => c.topic === t).length }))
             .filter((x) => x.count > 0)
             .map((x) => ({ value: x.value, label: `${x.value} (${x.count})` }))
         );
@@ -3537,7 +3678,7 @@
         });
       };
 
-      buildPills('fcTopicPills', fcTopicFilter, 'data-fc-topic', (val) => {
+      buildPills('fcTopicPills', fcSectionFilter, fcTopicFilter, 'data-fc-topic', (val) => {
         fcTopicFilter = val;
         document.getElementById('fcTopicSelect').value = val;
         fcCurrentPos = 0;
@@ -3545,7 +3686,7 @@
         renderFlashcard();
       });
 
-      buildPills('vaultTopicPills', vaultTopicFilter, 'data-vault-topic', (val) => {
+      buildPills('vaultTopicPills', vaultSectionFilter, vaultTopicFilter, 'data-vault-topic', (val) => {
         vaultTopicFilter = val;
         document.getElementById('vaultTopicFilter').value = val;
         renderTopicPills();
@@ -3651,6 +3792,7 @@
         .filter(Boolean);
 
       return orderedCards.filter((card) => {
+        if (fcSectionFilter !== 'all' && getCardSection(card) !== fcSectionFilter) return false;
         if (fcFilter === 'mastered' && !card.mastered) return false;
         if (fcFilter === 'unmastered' && card.mastered) return false;
         if (fcFilter === 'custom' && !card.isCustom) return false;
@@ -4404,6 +4546,7 @@ Quy tắc bắt buộc:
       const q = vaultSearchQuery.trim().toLowerCase();
 
       const filtered = cardsList.filter((c) => {
+        if (vaultSectionFilter !== 'all' && getCardSection(c) !== vaultSectionFilter) return false;
         if (vaultStatusFilter === 'mastered' && !c.mastered) return false;
         if (vaultStatusFilter === 'unmastered' && c.mastered) return false;
         if (vaultStatusFilter === 'custom' && !c.isCustom) return false;
@@ -5194,6 +5337,29 @@ Quy tắc bắt buộc:
         vaultSearchQuery = e.target.value;
         renderVaultTable();
       });
+      document.querySelectorAll('.fc-section-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          fcSectionFilter = btn.getAttribute('data-fc-section') || 'all';
+          fcTopicFilter = 'all';
+          document.getElementById('fcTopicSelect').value = 'all';
+          fcCurrentPos = 0;
+          renderSectionBars();
+          renderTopicPills();
+          renderFlashcard();
+        });
+      });
+
+      document.querySelectorAll('.vault-section-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          vaultSectionFilter = btn.getAttribute('data-vault-section') || 'all';
+          vaultTopicFilter = 'all';
+          document.getElementById('vaultTopicFilter').value = 'all';
+          renderSectionBars();
+          renderTopicPills();
+          renderVaultTable();
+        });
+      });
+
       document.getElementById('vaultStatusFilter').addEventListener('change', (e) => {
         vaultStatusFilter = e.target.value;
         renderVaultTable();
