@@ -4862,16 +4862,6 @@ Quy tắc bắt buộc:
         setCardFlipped(!fcIsFlipped);
       });
 
-      let touchStartX = 0;
-      flipWrapper.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-      flipWrapper.addEventListener('touchend', (e) => {
-        const diff = e.changedTouches[0].screenX - touchStartX;
-        if (Math.abs(diff) > 55) {
-          fcCurrentPos += diff < 0 ? 1 : -1;
-          renderFlashcard();
-        }
-      }, { passive: true });
-
       document.getElementById('fcSpeakBtn').addEventListener('click', (e) => {
         e.stopPropagation();
         const list = getFilteredFlashcards();
